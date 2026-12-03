@@ -104,20 +104,6 @@
     update();
   });
 
-  /* Mapa do Google só após clique (privacidade) */
-  const mapBtn = document.querySelector('[data-map-load]');
-  if (mapBtn) mapBtn.addEventListener('click', () => {
-    const box = document.getElementById('mapa');
-    const f = document.createElement('iframe');
-    f.className = 'map__frame';
-    f.title = 'Mapa: R. Vilagram Cabrita, 1717 — Casa Preta, Ji-Paraná/RO';
-    f.loading = 'lazy';
-    f.referrerPolicy = 'no-referrer-when-downgrade';
-    f.src = 'https://www.google.com/maps?q=-10.8753719,-61.94234&z=17&hl=pt-BR&output=embed';
-    box.querySelector('.map__static').replaceWith(f);
-    f.focus({ preventScroll: true });
-  }, { once: true });
-
   /* Barra fixa de WhatsApp no celular (some na capa e no rodapé) */
   const bar = document.getElementById('wa-bar'), footer = document.querySelector('.site-footer');
   if (bar && hero && footer && 'IntersectionObserver' in window) {
@@ -127,7 +113,6 @@
       bar.classList.toggle('is-visible', show);
       bar.setAttribute('aria-hidden', show ? 'false' : 'true');
       if (link) link.tabIndex = show ? 0 : -1;
-      document.body.classList.toggle('has-wa-bar', mq.matches && !st.hero);
     };
     new IntersectionObserver(([e]) => { st.hero = e.isIntersecting; sync(); }).observe(hero);
     new IntersectionObserver(([e]) => { st.footer = e.isIntersecting; sync(); }).observe(footer);

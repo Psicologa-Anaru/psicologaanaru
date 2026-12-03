@@ -96,7 +96,7 @@
     const asp = W / Hh;
     const narrow = r.width < 640;
     // câmera um pouco abaixo do plano do anel: o fundo do cilindro aparece por baixo, como na referência
-    const dist = r.width < 1200 ? 3.5 : 3.15;
+    const dist = r.width < 1200 ? 3.7 : 3.33;
     view = mul(persp(narrow ? 0.33 : 0.37, asp, 0.1, 20), mul(trans(0, narrow ? -0.12 : -0.15, -dist), rotX(-0.24)));
     draw();
   };

@@ -9,7 +9,7 @@ Site estático (HTML + CSS + JS puros), no mesmo padrão da Refuge. Sem build ob
    grep -rl "{{DOMINIO}}" . | xargs sed -i 's/{{DOMINIO}}/anarumartins.com.br/g'
    ```
 2. **GA4 (opcional)**: colocar o ID no atributo `data-ga` da tag `<html>` das 3 páginas, ex.: `<html lang="pt-BR" data-ga="G-XXXXXXX">`.
-   - Sem ID, o aviso de cookies não aparece e nada do Google é carregado.
+   - Sem ID, o aviso de cookies não abre automaticamente e o GA4 fica desativado. O mapa da home carrega ao chegar perto da seção de endereço.
    - Com ID, o GA4 só carrega depois do "Aceitar". Evento de conversão: `whatsapp_click` (parâmetro `cta_local` diz qual botão).
 3. Conferir com a Anaru os itens de `../_briefing/VALIDAR.md`.
 
