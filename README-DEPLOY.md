@@ -3,11 +3,8 @@
 Site estático (HTML + CSS + JS puros), no mesmo padrão da Refuge. Sem build obrigatório: a pasta `site/` já é o que vai para o ar.
 
 ## Antes de publicar
-1. **Domínio**: trocar `{{DOMINIO}}` (sem `https://`) em `index.html`, `politica-de-privacidade.html`, `termos-de-uso.html`, `404.html`, `robots.txt` e `sitemap.xml`.
-   ```bash
-   cd ~/HING/anaruPsicologa/site
-   grep -rl "{{DOMINIO}}" . | xargs sed -i 's/{{DOMINIO}}/anarumartins.com.br/g'
-   ```
+1. **Domínio**: `psicologaanaru.com.br`, usado nos links canônicos, nos metadados sociais, nos dados estruturados, em `robots.txt` e no sitemap. Vincule esse endereço ao projeto de hospedagem.
+
 2. **GA4 (opcional)**: colocar o ID no atributo `data-ga` da tag `<html>` das 3 páginas, ex.: `<html lang="pt-BR" data-ga="G-XXXXXXX">`.
    - Sem ID, o aviso de cookies não abre automaticamente e o GA4 fica desativado. O mapa da home carrega ao chegar perto da seção de endereço.
    - Com ID, o GA4 só carrega depois do "Aceitar". Evento de conversão: `whatsapp_click` (parâmetro `cta_local` diz qual botão).
